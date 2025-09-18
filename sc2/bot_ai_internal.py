@@ -255,10 +255,7 @@ class BotAIInternal(ABC):
             # Check if point can be built on
             if self.game_info.placement_grid[point.rounded] == 1
             # Check if all resources have enough space to point
-            and all(
-                not_too_near(point, resource)
-                for resource in resources
-            )
+            and all(not_too_near(point, resource) for resource in resources)
         ]
         # Choose best fitting point
         result: Point2 = min(
