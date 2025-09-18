@@ -66,6 +66,7 @@ RUN curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/9/ -o 1.zip \
     && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/36/ -o 5.zip \
     && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/38/ -o 6.zip \
     && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/39/ -o 7.zip \
+    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/45/ -o 8.zip \
     && unzip -q -o '*.zip' \
     && rm *.zip
 
