@@ -225,6 +225,29 @@ class BotAIInternal(ABC):
         center_x = int(sum(resource.position.x for resource in resources) / amount) + 0.5
         center_y = int(sum(resource.position.y for resource in resources) / amount) + 0.5
         possible_points = (Point2((offset[0] + center_x, offset[1] + center_y)) for offset in offsets)
+        
+        def not_too_near(point: Point2, resource: Unit) -> bool:
+            is_geyser = resource._proto.unit_type in geyser_ids
+            x_diff = abs(point.x - resource.position.x)
+            y_diff = abs(point.y - resource.position.y)
+            if is_geyser:
+                if (x_diff < 3.5 and y_diff < 6.5):
+                    return False
+                if (x_diff < 4.5 and y_diff < 5.5):
+                    return False
+                if (x_diff < 5.5 and y_diff < 4.5):
+                    return False
+                if (x_diff < 6.5 and y_diff < 3.5):
+                    return False
+            else:
+                if (x_diff < 4 and y_diff < 5.5):
+                    return False
+                if (x_diff < 5 and y_diff < 4.5):
+                    return False
+                if (x_diff < 6 and y_diff < 3.5):
+                    return False
+            return True
+        
         # Filter out points that are too near
         possible_points = [
             point
@@ -233,7 +256,7 @@ class BotAIInternal(ABC):
             if self.game_info.placement_grid[point.rounded] == 1
             # Check if all resources have enough space to point
             and all(
-                point.distance_to(resource) >= (7 if resource._proto.unit_type in geyser_ids else 6)
+                not_too_near(point, resource)
                 for resource in resources
             )
         ]
