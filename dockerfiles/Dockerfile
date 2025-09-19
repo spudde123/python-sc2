@@ -59,14 +59,15 @@ WORKDIR /root/StarCraftII/maps/
 
 # Get sc2ai.net ladder maps
 # -L param follows links https://stackoverflow.com/a/2663023/10882657
-RUN curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/9/ -o 1.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/14/ -o 2.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/21/ -o 3.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/35/ -o 4.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/36/ -o 5.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/38/ -o 6.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/39/ -o 7.zip \
-    && curl -L https://sc2ai.net/wiki/184/plugin/attachments/download/45/ -o 8.zip \
+ARG USER_AGENT="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
+RUN curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/9/ -o 1.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/14/ -o 2.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/21/ -o 3.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/35/ -o 4.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/36/ -o 5.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/38/ -o 6.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/39/ -o 7.zip \
+    && curl -A "${USER_AGENT}" -L https://sc2ai.net/wiki/184/plugin/attachments/download/45/ -o 8.zip \
     && unzip -q -o '*.zip' \
     && rm *.zip
 
